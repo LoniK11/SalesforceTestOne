@@ -1,4 +1,4 @@
-trigger WebinarTrigger on Webinar_Member__c(before insert,before update) {
+trigger WebinarTrigger on Webinar_Member__c(before insert, before update,after insert,after update,after delete) {
     if(Trigger.isBefore){
         if(Trigger.isInsert || Trigger.isUpdate){
             Webinar_TriggerData.testDuplication();
@@ -36,7 +36,7 @@ trigger WebinarTrigger on Webinar_Member__c(before insert,before update) {
             ));
         }
 
-        update(webinarList);
+        update webinarList;
         
     }
 }
